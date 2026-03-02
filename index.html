@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Umamusume Derby Careers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sparkles-container" id="sparkles"></div>
+  <div class="ticker-wrap"><div class="ticker-inner" id="ticker"></div></div>
+
+  <!-- Navigation with hamburger for mobile -->
+  <nav class="navbar">
+    <div class="nav-logo">Uma<span>Bot</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#characters">Characters</a>
+      <a href="#commands">Commands</a>
+      <a href="#news">News</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="track-lines" id="trackLines"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow"></p>
+      <h1 class="hero-title">
+        <span class="line1" id="hero-title1"></span>
+        <span class="line2" id="hero-title2"></span>
+      </h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="hero-buttons" id="hero-buttons"></div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="hero-scroll-line"></div></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label" id="feat-label"></p>
+        <h2 class="section-title" id="feat-title"></h2>
+        <p class="section-desc" id="feat-desc"></p>
+        <div class="divider"></div>
+      </div>
+      <div class="features-grid" id="features-grid"></div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="characters">
+    <div class="characters-bg"></div>
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label" id="char-label"></p>
+        <h2 class="section-title" id="char-title"></h2>
+        <p class="section-desc" id="char-desc"></p>
+        <div class="divider"></div>
+      </div>
+      <div class="characters-scroll" id="characters-grid"></div>
+    </div>
+  </section>
+
+  <!-- COMMANDS -->
+  <section id="commands">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label" id="cmd-label"></p>
+        <h2 class="section-title" id="cmd-title"></h2>
+        <p class="section-desc" id="cmd-desc"></p>
+        <div class="divider"></div>
+      </div>
+      <div class="commands-table-wrap reveal">
+        <div class="cmd-row header"><span>Command</span><span>Description</span><span>Category</span></div>
+        <div id="commands-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label" id="news-label"></p>
+        <h2 class="section-title" id="news-title"></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="news-grid" id="news-grid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+        <div class="about-text reveal reveal-delay-2">
+          <h2 id="about-title"></h2>
+          <p id="about-p1"></p><p id="about-p2"></p>
+          <div class="about-stats" id="about-stats"></div>
+          <a href="#" class="btn-primary" id="about-cta"></a>
+        </div>
+    </div>
+  </section>
+  <section id="credits">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <p class="section-label" id="credits-label"></p>
+        <h2 class="section-title" id="credits-title"></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="commands-table-wrap reveal">
+        <div class="cmd-row header"><span>Name</span><span>Position</span></div>
+        <div id="credits-list"></div>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo" id="footer-logo"></div>
+    <p class="footer-desc" id="footer-tagline"></p>
+    <div class="footer-links" id="footer-links"></div>
+    <p class="footer-disclaimer" id="footer-disclaimer"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
