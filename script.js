@@ -58,6 +58,7 @@
     new UmaData("Kitasan Black", "ssr", [97,100,79,86,88]),
     new UmaData("Special Week", "ssr", [83,88,98,90,91]),
     new UmaData("Curren Chan", "ssr", [97,58,109,91,97]),
+    new UmaData("Taiki Shuttle", "ssr", [93, 82, 102, 123, 98]),
     new UmaData("Daitaku Helios", "ssr", [100,89,97,87,77]),
     new UmaData("Still In Love", "ssr", [91,89,97,90,83]),
     new UmaData("Oguri Cap", "ssr", [101,66,106,84,93]),
@@ -91,7 +92,7 @@
       subtitle: "Step into the starting gate. Train your Umamusume, fight in races, and step your way to the top of the world of Umamusume - all within Discord.",
       buttons: [
         { text: "✦ Invite to Server", href: "https://discord.com/oauth2/authorize?client_id=1456303797696594061&permissions=2251802434595953&integration_type=0&scope=bot+applications.commands", primary: true },
-        { text: "Learn More", href: "#features", primary: false }
+        { text: "Learn More", href: "#credits", primary: false }
       ]
     },
     features: {
@@ -103,7 +104,9 @@
         { icon: "🎲", title: "Rolling", desc: "Collect umas to be played in Careers and Daily Races", tag: "Gacha" },
         { icon: "🎉", title: "Events", desc: "Participate in events to win goodies like Carats, Exp, Fans, and Badges", tag: "Limited" },
         { icon: "🏅", title: "Badges", desc: "Collect badges from Events and Awards", tag: "Achievement" },
-        { icon: "🏛️", title: "Clubs", desc: "Create or Join clubs to participate in Club Races and Leaderboards", tag: "Social" }
+        { icon: "🏛️", title: "Clubs", desc: "Create or Join clubs to participate in Club Races and Leaderboards", tag: "Social" },
+        { icon: "🎵", title: "Music", desc: "Play the umamusume OST and songs all within discord!", tag: "Music"},
+        { icon: "🪑", title: "Leaderboards", desc: "Gain fans and rank in the leardboards", tag: "Rank"}
       ]
     },
     characters: {
@@ -157,7 +160,7 @@
       p1: "Umamusume Derby Careers is a fan-made Discord bot lovingly crafted for fans of Umamusume: Pretty Derby. It brings the thrill of training, racing, and competing to your Discord server.",
       p2: "Not affiliated with Cygames. This is a passion project built by 2 people, for the people. All character names and themes are inspired by the official franchise.",
       stats: [
-        { num: UMA_DB.length + "+", label: "Umamusume" },
+        { num: Math.floor(UMA_DB.length/5)*5 + "+", label: "Umamusume" },
         { num: "Since", label:"January 1, 2026" },
         { num: "Love From", label: "Daiotaku Helios & Transcend"}
       ],
@@ -175,8 +178,8 @@
       logo: "Uma<span>Bot</span>",
       tagline: "Fan Discord Bot · Not affiliated with Cygames",
       links: [
-        { text: "Credits", href: "#" },
-        { text: "Support", href: "#" }
+        { text: "Discord Server", href: "https://discord.gg/c5ZP6sgFZX" },
+        { text: "Home", href: "#" }
       ],
       disclaimer: "Umamusume Derby Careers is an unofficial fan project and is not affiliated with, endorsed by, or connected to Cygames, Inc. or the Umamusume: Pretty Derby franchise. All trademarks belong to their respective owners."
     }
@@ -230,7 +233,8 @@
     document.getElementById('feat-desc').textContent = SITE_DATA.features.sectionDesc;
     document.getElementById('features-grid').innerHTML = SITE_DATA.features.items.map((item,i) => `<div class="feature-card reveal reveal-delay-${(i%4)+1}"><span class="feature-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.desc}</p><span class="feature-tag">${item.tag}</span></div>`).join('');
   }
-
+  const FALLBACK_IMAGE = "https://www.thoroughbreddailynews.com/wp-content/uploads/2022/12/orfevre_PRINT_Kelsey_Riley.jpg";
+  
   function renderCharacters() {
     document.getElementById('char-label').textContent = SITE_DATA.characters.sectionLabel;
     document.getElementById('char-title').textContent = SITE_DATA.characters.sectionTitle;
@@ -242,7 +246,7 @@
     let charsHtml = '';
     SITE_DATA.characters.items.forEach((char, i) => {
       const slug = toSlug(char.name);
-      const imageUrl = `https://en-portal.g.kuroco-img.app/v=1749211819/files/user/character/${slug}/${slug}_list.png`;
+      const imageUrl = `https://en-portal.g.kuroco-img.app/v=1749211819/files/user/character/${slug}/${slug}_list.png`
       const skillName = (char.skill && char.skill.name) ? char.skill.name : 'Ultimate Pass';
       const skillDesc = (char.skill && char.skill.description) ? char.skill.description : 'Gain insane velocity at the second half of the race, when in second place';
       const skillHtml = `<div class="char-skill" title="${skillDesc || ''}">⚡ ${skillName}</div>`;
@@ -256,9 +260,14 @@
         statsBars += `<div class="stat-row"><span class="stat-label">${label}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width: ${percent}%;"></div></div><span class="stat-value">${val}</span></div>`;
       });
       const expandHtml = `<div class="char-expand hidden" data-character="${char.name}"><div class="expand-stats">${statsBars}</div><div class="expand-skill"><div class="skill-name">✨ ${skillName}</div><div class="skill-desc">${skillDesc}</div></div></div>`;
-      charsHtml += `<div class="char-item" data-name="${char.name}"><div class="char-card reveal reveal-delay-${(i%4)+1}"><div class="char-img-bg" style="background-image: url('${imageUrl}'); background-size: cover; background-position: center;"></div><div class="char-color-overlay" style="background:${char.color}"></div><div class="char-info"><div class="char-name">${char.name}</div><div class="char-title">${char.title}</div><div class="char-stats">${char.stats.map(s => `<span class="stat-badge ${char.highlight?'gold':''}">${s}</span>`).join('')}</div>${skillHtml}</div></div>${expandHtml}</div>`;
+      charsHtml += `<div class="char-item" data-name="${char.name}"><div class="char-card reveal reveal-delay-${(i%4)+1}"><div data-img="${imageUrl}" class="char-img-bg" style="background-image: url('${imageUrl}'); background-size: cover; background-position: center;"></div><div class="char-color-overlay" style="background:${char.color}"></div><div class="char-info"><div class="char-name">${char.name}</div><div class="char-title">${char.title}</div><div class="char-stats">${char.stats.map(s => `<span class="stat-badge ${char.highlight?'gold':''}">${s}</span>`).join('')}</div>${skillHtml}</div></div>${expandHtml}</div>`;
     });
     charsGrid.innerHTML = charsHtml;
+    charsGrid.querySelectorAll(".char-img-bg").forEach(div => {
+      const img = new Image();
+      img.onerror = () => div.style.backgroundImage = `url('${FALLBACK}')`;
+      img.src = div.dataset.img;
+    });
 
     // expand/collapse logic
     const charItems = document.querySelectorAll('.char-item');
@@ -350,4 +359,5 @@
   renderCredits();
   initReveal();
   initHamburger();
+  
 })();
